@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp_clone/model/user.dart';
 
 class ChatScreen extends StatelessWidget {
   const ChatScreen({super.key});
-
   @override
   Widget build(BuildContext context) {
+
+    final List<User> user = dummyUsers.toList();
+
+
     return Scaffold(
       backgroundColor: Colors.white,
         appBar: AppBar(
@@ -39,8 +43,22 @@ class ChatScreen extends StatelessWidget {
                   title: Text('Archive'),
                 ),
               ),
-            )
+            ),
             // List of chats
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: user.length,
+              itemBuilder: (context, index){
+                final singleUser = user[index];
+                return ListTile(
+                  leading: Icon(singleUser.icon, size: 35,),
+                  title: Text(singleUser.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),),
+                  subtitle: Text(singleUser.message, style: TextStyle(fontSize: 14)),
+                  trailing: Text(singleUser.time),
+                );
+              },
+            ),
           ],
         ),
       ),
